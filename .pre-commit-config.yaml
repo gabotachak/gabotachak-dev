@@ -22,7 +22,7 @@ repos:
       - id: detect-private-key
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: v8.30.1
     hooks:
       # Scans what is staged (commit time).
       - id: gitleaks
@@ -52,8 +52,8 @@ repos:
         language: system
         files: \.(ts|js|mjs|astro)$
 
-      - id: astro-check
-        name: astro check
+      - id: typecheck
+        name: typecheck (tsc)
         entry: npm run typecheck
         language: system
         pass_filenames: false

@@ -33,7 +33,7 @@ jobs:
     env:
       # Ya los cubre el job "checks"; acá quedan los hooks que necesitan binarios
       # propios (gitleaks, actionlint) y los de higiene de archivos.
-      SKIP: prettier,oxlint,astro-check,npm-audit
+      SKIP: prettier,oxlint,typecheck,npm-audit
     steps:
       - uses: actions/checkout@v7
         with:
