@@ -50,63 +50,6 @@ export const translations = {
     },
     experience: {
       to: "to",
-      present: "Present",
-      jobs: [
-        {
-          role: "Senior Backend Developer",
-          mode: "Remote · Contract",
-          bullets: [
-            "I design, build and maintain backend services and REST APIs in Go for fintech projects at clients in the financial industry.",
-            "I build integrations with internal and external systems, including SOAP services.",
-          ],
-        },
-        {
-          role: "Backend Engineer",
-          mode: "Remote · Contract",
-          bullets: [
-            "As a founding engineer, I designed and built the workflows service of a multi-tenant CRM oriented to AI agents, in Go, with Temporal orchestrating long-running workflows.",
-            "I defined how the workflows service integrates with the existing multi-tenant platform and the core CRM.",
-          ],
-        },
-        {
-          role: "Backend Engineer",
-          mode: "Remote · Contract",
-          bullets: [
-            "I rebuilt a core Go microservice and cut P95 response times by 90%, which removed a bottleneck that kept coming back in the platform's request pipeline.",
-            "I built Go services and REST APIs for Compass, one of the leading real estate platforms in the US, working with distributed international teams.",
-          ],
-        },
-        {
-          role: "Backend Developer",
-          mode: "Remote · Contract",
-          bullets: [
-            "I led the technical planning and development of Go gRPC microservices for inventory management in The Home Depot's US retail ecosystem.",
-            "I designed event-driven workflows on GCP with Pub/Sub and Cloud Workflows, so multi-step operations run asynchronously.",
-            "I automated deployments and infrastructure with GitHub Actions, Spinnaker and Terraform.",
-            "I moved secrets into Vault and tuned caching on Redis (Memorystore). Grafana told me whether it worked.",
-          ],
-        },
-        {
-          role: "Backend Developer Consultant",
-          mode: "Remote · Contract",
-          bullets: [
-            "I built a RAG chatbot on WhatsApp for a presidential campaign. It ran a local model through Ollama, with Twilio handling the messaging.",
-            "I wrote a hostility filter that caught abusive messages and prompt-injection attempts before they reached the model.",
-            "I kept the knowledge base current with Selenium scrapers on a 24-hour refresh. The bot served 1 000+ active users.",
-          ],
-        },
-        {
-          role: "Cybersecurity Developer, IAM",
-          mode: "Hybrid · Full-time",
-          bullets: [
-            "I built and scaled Go and Python microservices for the identity and access platform. Its APIs handle 1 000 000+ requests a day from 40 000+ employees and 100 000+ external partners.",
-            "I automated provisioning, deprovisioning and access rotation for Mercado Libre employees across AWS, GCP and 100+ internal systems.",
-            "I cut API response times by 35% by reworking query plans and indexes on the busiest endpoints.",
-            "I built an internal engine that automates periodic access reviews.",
-            "I implemented regional data segmentation so identity data meets LATAM regulatory requirements.",
-          ],
-        },
-      ],
     },
     work: {
       title: "Selected work",
@@ -117,7 +60,6 @@ export const translations = {
         {
           id: "meli",
           title: "Identity and access at Mercado Libre",
-          context: "Cybersecurity Developer, IAM · Jun 2021 to Sep 2025 · Hybrid, full-time",
           rows: [
             { label: "Scale", items: ["The platform's APIs handle 1 000 000+ requests a day from 40 000+ employees and 100 000+ external partners."] },
             {
@@ -135,7 +77,6 @@ export const translations = {
         {
           id: "compass",
           title: "Rebuilding a core Go service for Compass",
-          context: "Backend Engineer at Workstate, for Compass · Apr 2026 to Jul 2026 · Remote, contract",
           rows: [
             { label: "Problem", items: ["A bottleneck kept coming back in the platform's request pipeline."] },
             {
@@ -183,7 +124,6 @@ export const translations = {
         {
           id: "rag",
           title: "WhatsApp RAG chatbot for a presidential campaign",
-          context: "Backend Developer Consultant at Personally AI · Oct 2025 to Nov 2025 · Remote, contract",
           rows: [
             {
               label: "What I did",
@@ -226,15 +166,7 @@ export const translations = {
       },
     ],
     education: {
-      degree: "B.Sc. Systems and Computing Engineering",
-      school: "Universidad Nacional de Colombia",
-      period: "Expected 2027",
-      note: "Former Teaching Assistant, Numerical Methods (Python)",
       languagesLabel: "Languages",
-      languages: [
-        { name: "Spanish", level: "Native" },
-        { name: "English", level: "B2" },
-      ],
     },
     uses: {
       meta: {
@@ -340,63 +272,6 @@ export const translations = {
     },
     experience: {
       to: "a",
-      present: "la actualidad",
-      jobs: [
-        {
-          role: "Desarrollador Backend Senior",
-          mode: "Remoto · Contrato",
-          bullets: [
-            "Diseño, construyo y mantengo servicios backend y APIs REST en Go para proyectos fintech de clientes del sector financiero.",
-            "Construyo integraciones con sistemas internos y externos, incluidos servicios SOAP.",
-          ],
-        },
-        {
-          role: "Ingeniero Backend",
-          mode: "Remoto · Contrato",
-          bullets: [
-            "Como ingeniero fundador, diseñé y construí el servicio de workflows de un CRM multi-tenant orientado a agentes de IA, en Go, con Temporal para orquestar flujos de larga duración.",
-            "Definí cómo se integra el servicio de workflows con la plataforma multi-tenant existente y con el núcleo del CRM.",
-          ],
-        },
-        {
-          role: "Ingeniero Backend",
-          mode: "Remoto · Contrato",
-          bullets: [
-            "Reconstruí un microservicio central en Go y bajé el P95 de respuesta en un 90%, lo que eliminó un cuello de botella que volvía una y otra vez en el pipeline de solicitudes.",
-            "Construí servicios y APIs REST en Go para Compass, una de las principales plataformas inmobiliarias de EE.UU., trabajando con equipos internacionales distribuidos.",
-          ],
-        },
-        {
-          role: "Desarrollador Backend",
-          mode: "Remoto · Contrato",
-          bullets: [
-            "Lideré la planeación técnica y el desarrollo de microservicios gRPC en Go para la gestión de inventario del ecosistema retail de The Home Depot en EE.UU.",
-            "Diseñé flujos orientados a eventos en GCP con Pub/Sub y Cloud Workflows, para que las operaciones de varios pasos corran de forma asíncrona.",
-            "Automaticé despliegues e infraestructura con GitHub Actions, Spinnaker y Terraform.",
-            "Moví los secretos a Vault y ajusté la caché en Redis (Memorystore). Grafana me decía si había funcionado.",
-          ],
-        },
-        {
-          role: "Consultor Backend",
-          mode: "Remoto · Contrato",
-          bullets: [
-            "Construí un chatbot RAG en WhatsApp para una campaña presidencial. Corría un modelo local con Ollama, y Twilio se encargaba de la mensajería.",
-            "Escribí un filtro de hostilidad que detenía mensajes abusivos e intentos de prompt injection antes de que llegaran al modelo.",
-            "Mantuve la base de conocimiento al día con scrapers de Selenium que se actualizaban cada 24 horas. El bot atendió a 1 000+ usuarios activos.",
-          ],
-        },
-        {
-          role: "Desarrollador de Ciberseguridad, IAM",
-          mode: "Híbrido · Tiempo completo",
-          bullets: [
-            "Construí y escalé microservicios en Go y Python para la plataforma de identidad y accesos. Sus APIs reciben 1 000 000+ solicitudes al día de 40 000+ empleados y 100 000+ socios externos.",
-            "Automaticé el aprovisionamiento, el desaprovisionamiento y la rotación de accesos de los empleados de Mercado Libre en AWS, GCP y 100+ sistemas internos.",
-            "Reduje en un 35% los tiempos de respuesta de la API ajustando planes de consulta e índices en los endpoints con más tráfico.",
-            "Construí un motor interno que automatiza las revisiones periódicas de acceso.",
-            "Implementé segmentación regional de datos para que la información de identidad cumpla las regulaciones de LATAM.",
-          ],
-        },
-      ],
     },
     work: {
       title: "Trabajo destacado",
@@ -407,7 +282,6 @@ export const translations = {
         {
           id: "meli",
           title: "Identidad y accesos en Mercado Libre",
-          context: "Desarrollador de Ciberseguridad, IAM · jun 2021 a sep 2025 · Híbrido, tiempo completo",
           rows: [
             { label: "Escala", items: ["Las APIs de la plataforma reciben 1 000 000+ solicitudes al día de 40 000+ empleados y 100 000+ socios externos."] },
             {
@@ -428,7 +302,6 @@ export const translations = {
         {
           id: "compass",
           title: "Reconstruir un servicio central en Go para Compass",
-          context: "Ingeniero Backend en Workstate, para Compass · abr 2026 a jul 2026 · Remoto, contrato",
           rows: [
             { label: "Problema", items: ["Un cuello de botella reaparecía una y otra vez en el pipeline de solicitudes de la plataforma."] },
             {
@@ -479,7 +352,6 @@ export const translations = {
         {
           id: "rag",
           title: "Chatbot RAG en WhatsApp para una campaña presidencial",
-          context: "Consultor Backend en Personally AI · oct 2025 a nov 2025 · Remoto, contrato",
           rows: [
             {
               label: "Qué hice",
@@ -525,15 +397,7 @@ export const translations = {
       },
     ],
     education: {
-      degree: "Ingeniería de Sistemas y Computación (B.Sc.)",
-      school: "Universidad Nacional de Colombia",
-      period: "Grado esperado: 2027",
-      note: "Ex monitor de Métodos Numéricos (Python)",
       languagesLabel: "Idiomas",
-      languages: [
-        { name: "Español", level: "Nativo" },
-        { name: "Inglés", level: "B2" },
-      ],
     },
     uses: {
       meta: {

@@ -26,7 +26,7 @@ const email = "hi@gabotachak.dev";
     <p class="meta copy-status" role="status" aria-live="polite" data-copy-status></p>
     <ul class="more">
       <li>
-        <a class="btn btn-secondary ext" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-secondary ext" href={lang === "es" ? "/es/cv.pdf" : "/cv.pdf"} target="_blank" rel="noopener noreferrer">
           {t.hero.cv}
         </a>
       </li>

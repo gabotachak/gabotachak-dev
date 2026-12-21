@@ -1,19 +1,31 @@
 ---
 import { translations, type Lang } from "../i18n/translations";
 import { nb } from "../i18n/format";
+import { jobById, fmtMonth, present } from "../data/profile";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const w = translations[lang].work;
+const to = translations[lang].experience.to;
+
+// A case tied to a job takes its header line (role, employer, dates, mode) from src/data/profile.ts.
+const contextFor = (c: (typeof w.cases)[number]) => {
+  if ("context" in c) return c.context;
+  const j = jobById(c.id);
+  const employer = j.client ? `${j.company}, ${j.client}` : j.company;
+  const end = j.end ? fmtMonth(lang, j.end) : present[lang];
+  return `${j.role[lang]} · ${employer} · ${fmtMonth(lang, j.start)} ${to} ${end} · ${j.mode[lang].join(", ")}`;
+};
 
 // Language-neutral facts. Only repos that are public get a url; tax-time is private on purpose.
+// Cases tied to a job (meli, compass, rag) take their tech list from src/data/profile.ts.
 const caseTech: Record<string, string[]> = {
-  meli: ["Go", "Python", "REST APIs", "IAM", "RBAC", "OAuth2", "AWS", "GCP"],
-  compass: ["Go", "gRPC", "GCP", "Kubernetes", "Grafana"],
+  meli: jobById("meli").tech,
+  compass: jobById("compass").tech,
   sia: ["Go", "Gin", "PostgreSQL", "Docker", "React", "TypeScript", "OpenAPI"],
-  rag: ["Python", "Ollama", "RAG", "Selenium", "Twilio", "WhatsApp API"],
+  rag: jobById("rag").tech,
 };
 const caseUrl: Record<string, string> = {
   sia: "https://github.com/gabotachak/sia-unal-bridge",
@@ -37,7 +49,7 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
         <article class="card case" aria-labelledby={`case-${c.id}`}>
           <header>
             <h3 id={`case-${c.id}`}>{c.title}</h3>
-            <p class="meta">{nb(c.context)}</p>
+            <p class="meta">{nb(contextFor(c))}</p>
           </header>
 
           <dl class="rows">

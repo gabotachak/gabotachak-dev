@@ -45,7 +45,7 @@ const [place, offset] = h.location.split(" · ");
         <a class="btn btn-primary" href="mailto:hi@gabotachak.dev">
           {h.email}
         </a>
-        <a class="btn btn-secondary ext" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-secondary ext" href={lang === "es" ? "/es/cv.pdf" : "/cv.pdf"} target="_blank" rel="noopener noreferrer">
           {h.cv}
         </a>
         <a class="link" href="https://github.com/gabotachak" target="_blank" rel="noopener noreferrer">

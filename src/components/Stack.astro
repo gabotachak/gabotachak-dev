@@ -1,5 +1,6 @@
 ---
 import { translations, type Lang } from "../i18n/translations";
+import { skills, alsoUsed } from "../data/profile";
 
 interface Props {
   lang: Lang;
@@ -7,22 +8,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = translations[lang];
 
-// Grouped by category, in CV order. Ratings stay in the CV only.
+// Grouped by category, in CV order. Skills and ratings live in src/data/profile.ts; ratings show only in the CV.
 type Cat = keyof typeof t.stackTable.categories;
-const groups: { cat: Cat; skills: string[] }[] = [
-  { cat: "languages", skills: ["Go", "Python", "SQL"] },
-  { cat: "frameworks", skills: ["Gin / Gorilla Mux", "FastAPI / Django / Flask"] },
-  { cat: "protocols", skills: ["gRPC & REST APIs", "SOAP", "Distributed Systems"] },
-  { cat: "databases", skills: ["PostgreSQL / MySQL", "Redis / MongoDB"] },
-  {
-    cat: "cloud",
-    skills: ["GCP (Pub/Sub, Workflows, Storage)", "Docker & Linux", "Kubernetes", "GitHub Actions & CI/CD", "Terraform", "Grafana", "Spinnaker"],
-  },
-  { cat: "security", skills: ["OAuth2, JWT & RBAC", "Vault"] },
-  { cat: "ai", skills: ["Ollama", "LlamaIndex"] },
-  { cat: "tools", skills: ["Temporal", "Selenium", "Twilio"] },
-];
-const alsoUsed = ["TypeScript", "Bash", "AWS", "Claude", "Gemini"];
+const cats = [...new Set(skills.map((s) => s.cat))] as Cat[];
+const groups = cats.map((cat) => ({ cat, skills: skills.filter((s) => s.cat === cat).map((s) => s.name) }));
 ---
 
 <section class="section band-surface" id="stack" aria-labelledby="stack-title">
