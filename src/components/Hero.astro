@@ -41,15 +41,11 @@ const [place, offset] = h.location.split(" · ");
         · {offset}
       </p>
       <p class="lede">{h.lede}</p>
-      <p class="meta availability">
-        <span class="status-dot" aria-hidden="true"></span>
-        {h.availability}
-      </p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:hi@gabotachak.dev">
           {h.email}
         </a>
-        <a class="btn btn-secondary ext" href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-secondary ext" href={lang === "es" ? "/es/cv.pdf" : "/cv.pdf"} target="_blank" rel="noopener noreferrer">
           {h.cv}
         </a>
         <a class="link" href="https://github.com/gabotachak" target="_blank" rel="noopener noreferrer">
@@ -98,8 +94,8 @@ const [place, offset] = h.location.split(" · ");
   }
   h1 {
     font-size: var(--fs-hero);
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    letter-spacing: -0.014em;
+    line-height: 0.98;
     margin-block: 0.5rem 0.75rem;
   }
   .tagline {
@@ -108,8 +104,8 @@ const [place, offset] = h.location.split(" · ");
     gap: 0.5rem;
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 450;
-    font-size: clamp(1.375rem, 4vw, 1.875rem);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 4.4vw, 2.2rem);
     line-height: 1.2;
     color: var(--accent);
   }
@@ -135,13 +131,6 @@ const [place, offset] = h.location.split(" · ");
   }
   .lede {
     margin-top: 1.5rem;
-  }
-  .availability {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    max-width: none;
   }
   .actions {
     display: flex;

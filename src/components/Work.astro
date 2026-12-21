@@ -1,28 +1,33 @@
 ---
 import { translations, type Lang } from "../i18n/translations";
 import { nb } from "../i18n/format";
+import { jobById, fmtMonth, present } from "../data/profile";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const w = translations[lang].work;
+const to = translations[lang].experience.to;
+
+// A case tied to a job takes its header line (role, employer, dates, mode) from src/data/profile.ts.
+const contextFor = (c: (typeof w.cases)[number]) => {
+  const j = jobById(c.id);
+  const employer = j.client ? `${j.company}, ${j.client}` : j.company;
+  const end = j.end ? fmtMonth(lang, j.end) : present[lang];
+  return `${j.role[lang]} · ${employer} · ${fmtMonth(lang, j.start)} ${to} ${end} · ${j.mode[lang].join(", ")}`;
+};
 
 // Language-neutral facts. Only repos that are public get a url; tax-time is private on purpose.
+// Cases tied to a job (meli, compass, homedepot) take their tech list from src/data/profile.ts.
 const caseTech: Record<string, string[]> = {
-  meli: ["Go", "Python", "REST APIs", "IAM", "RBAC", "OAuth2", "AWS", "GCP"],
-  compass: ["Go", "gRPC", "GCP", "Kubernetes", "Grafana"],
-  sia: ["Go", "Gin", "PostgreSQL", "Docker", "React", "TypeScript", "OpenAPI"],
-  rag: ["Python", "Ollama", "RAG", "Selenium", "Twilio", "WhatsApp API"],
-};
-const caseUrl: Record<string, string> = {
-  sia: "https://github.com/gabotachak/sia-unal-bridge",
+  meli: jobById("meli").tech,
+  compass: jobById("compass").tech,
+  homedepot: jobById("homedepot").tech,
 };
 const other: Record<string, { url: string | null; tech: string[] }> = {
   "tax-time": { url: null, tech: ["Python", "Ollama", "RAG"] },
-  "pokemon-agent": { url: "https://github.com/gabotachak/pokemon-agent", tech: ["Python", "poke-env", "scikit-learn", "XGBoost", "FastAPI"] },
-  "logi-hyprland": { url: "https://github.com/gabotachak/logi-hyprland", tech: ["Python", "evdev", "Hyprland", "systemd"] },
-  "picas-fijas": { url: "https://github.com/gabotachak/picas-fijas", tech: ["Python", "Minimax"] },
+  "sia-unal-bridge": { url: "https://github.com/gabotachak/sia-unal-bridge", tech: ["Go", "Gin", "PostgreSQL", "Docker"] },
 };
 ---
 
@@ -37,7 +42,7 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
         <article class="card case" aria-labelledby={`case-${c.id}`}>
           <header>
             <h3 id={`case-${c.id}`}>{c.title}</h3>
-            <p class="meta">{nb(c.context)}</p>
+            <p class="meta">{nb(contextFor(c))}</p>
           </header>
 
           <dl class="rows">
@@ -59,40 +64,11 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
             ))}
           </dl>
 
-          {"latency" in c && (
-            <figure class="lat">
-              <div class="lat-rows" aria-hidden="true">
-                <div class="lat-row">
-                  <span>{c.latency.slow}</span>
-                  <span class="val slow">{c.latency.slowValue}</span>
-                  <div class="track">
-                    <span class="bar bar-slow"></span>
-                  </div>
-                </div>
-                <div class="lat-row">
-                  <span>{c.latency.fast}</span>
-                  <span class="val num">{c.latency.fastValue}</span>
-                  <div class="track">
-                    <span class="bar bar-fast"></span>
-                  </div>
-                </div>
-              </div>
-              <p class="sr-only">{nb(c.latency.text)}</p>
-              <figcaption class="meta">{nb(c.latency.caption)}</figcaption>
-            </figure>
-          )}
-
           <ul class="tech-line">
             {caseTech[c.id].map((x) => (
               <li>{x}</li>
             ))}
           </ul>
-          {caseUrl[c.id] && (
-            <Fragment>
-              {/* prettier-ignore */}
-              <p><a class="link" href={caseUrl[c.id]} target="_blank" rel="noopener noreferrer">{w.sourceLink}</a></p>
-            </Fragment>
-          )}
         </article>
       ))}
     </div>
@@ -136,24 +112,74 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   .case h3,
   .other-title {
     font-family: var(--font-display);
-    font-weight: 560;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    letter-spacing: -0.008em;
   }
+  /* One step below the section title, so "Selected work" still reads as the heading. */
   .case h3 {
-    font-size: 1.625rem;
-    line-height: 1.15;
+    font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+    line-height: 1.05;
   }
-  /* The flagship leads: accent rule, warmer surface, bigger title, more room. */
+  /* The flagship leads with a thin jade rule and more room, not a bigger title. */
   .case:first-child {
-    border-top: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--surface) 94%, var(--accent));
+    border-top: 2px solid var(--accent);
     padding: clamp(1.5rem, 4vw, 2.75rem);
     gap: 1.75rem;
   }
-  .case:first-child h3 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
+  .case header {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .rows {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .row {
+    display: grid;
+    gap: 0.25rem;
+  }
+  dt {
+    margin: 0;
+  }
+  dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  dd ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.375rem;
+  }
+  dd li::marker {
+    color: var(--text-3);
+  }
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: 7.5rem 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+  }
+
+  .other-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.008em;
+  }
+  /* One step below the section title, so "Selected work" still reads as the heading. */
+  .case h3 {
+    font-size: clamp(1.75rem, 3.6vw, 2.2rem);
     line-height: 1.05;
-    letter-spacing: -0.02em;
+  }
+  /* The flagship leads with a thin jade rule and more room, not a bigger title. */
+  .case:first-child {
+    border-top: 2px solid var(--accent);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    gap: 1.75rem;
   }
   .case header {
     display: grid;
@@ -243,7 +269,8 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   /* Linear scale makes this bar ~0.05% of the track; the 3px minimum keeps it visible (the caption says so). */
   .bar-fast {
     width: max(3px, 0.05%);
-    background: var(--accent);
+    /* Moss, not jade: this is a measurement, and jade means "you can touch this". */
+    background: var(--ok);
     animation: grow 0.08s linear;
   }
   /* Only `from`, so reduced motion and print land on the final state. */
@@ -274,7 +301,7 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   }
 
   .other-title {
-    font-size: 1.75rem;
+    font-size: 2rem;
     margin-top: clamp(3.5rem, 7vw, 5rem);
     margin-bottom: 0.75rem;
   }

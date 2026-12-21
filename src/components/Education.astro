@@ -1,5 +1,6 @@
 ---
 import { translations, type Lang } from "../i18n/translations";
+import { education, languages } from "../data/profile";
 
 interface Props {
   lang: Lang;
@@ -15,18 +16,17 @@ const t = translations[lang];
     </h2>
     <div class="cols">
       <div>
-        <h3>{t.education.degree}</h3>
+        <h3>{education.degree[lang]}</h3>
         <p class="meta">
-          {t.education.school} · {t.education.period}
+          {education.school} · {education.period[lang]}
         </p>
-        <p class="meta">{t.education.note}</p>
       </div>
       <div>
         <h3>{t.education.languagesLabel}</h3>
         <ul class="langs">
-          {t.education.languages.map((l) => (
+          {languages.map((l) => (
             <li>
-              {l.name} · <span class="meta">{l.level}</span>
+              {l.name[lang]} · <span class="meta">{l.level[lang]}</span>
             </li>
           ))}
         </ul>

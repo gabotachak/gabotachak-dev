@@ -26,11 +26,14 @@ export const chrome = {
       uses: "Uses",
       builtWith: "built with Astro",
       source: "source",
+      madeWith: "Made with",
+      love: "love",
+      by: "by",
     },
     jsonLd: {
       jobTitle: "Senior Backend Engineer",
       description:
-        "Senior backend engineer with 4+ years building APIs and microservices in Go and Python, including identity and access management at Mercado Libre. Open to remote roles.",
+        "Senior backend engineer with 5+ years building APIs and microservices in Go and Python, including identity and access management at Mercado Libre.",
     },
     ogAlt: "Gabriel Anzola Tachak, Senior Backend Engineer",
     ogLocale: "en_US",
@@ -58,11 +61,14 @@ export const chrome = {
       uses: "Setup",
       builtWith: "construido con Astro",
       source: "código",
+      madeWith: "Creado con",
+      love: "amor",
+      by: "por",
     },
     jsonLd: {
       jobTitle: "Ingeniero Backend Senior",
       description:
-        "Ingeniero backend senior con más de 4 años construyendo APIs y microservicios en Go y Python, incluida la gestión de identidad y accesos en Mercado Libre. Abierto a roles remotos.",
+        "Ingeniero backend senior con más de 5 años construyendo APIs y microservicios en Go y Python, incluida la gestión de identidad y accesos en Mercado Libre.",
     },
     ogAlt: "Gabriel Anzola Tachak, Ingeniero Backend Senior",
     ogLocale: "es_CO",
