@@ -12,7 +12,7 @@ type Cat = keyof typeof t.stackTable.categories;
 const groups: { cat: Cat; skills: string[] }[] = [
   { cat: "languages", skills: ["Go", "Python", "SQL"] },
   { cat: "frameworks", skills: ["Gin / Gorilla Mux", "FastAPI / Django / Flask"] },
-  { cat: "protocols", skills: ["gRPC & REST APIs", "Distributed Systems"] },
+  { cat: "protocols", skills: ["gRPC & REST APIs", "SOAP", "Distributed Systems"] },
   { cat: "databases", skills: ["PostgreSQL / MySQL", "Redis / MongoDB"] },
   {
     cat: "cloud",
@@ -20,7 +20,7 @@ const groups: { cat: Cat; skills: string[] }[] = [
   },
   { cat: "security", skills: ["OAuth2, JWT & RBAC", "Vault"] },
   { cat: "ai", skills: ["Ollama", "LlamaIndex"] },
-  { cat: "tools", skills: ["Selenium", "Twilio"] },
+  { cat: "tools", skills: ["Temporal", "Selenium", "Twilio"] },
 ];
 const alsoUsed = ["TypeScript", "Bash", "AWS", "Claude", "Gemini"];
 ---

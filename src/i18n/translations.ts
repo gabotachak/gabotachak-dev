@@ -9,8 +9,8 @@ export const translations = {
     hero: {
       eyebrow: "Senior Backend Engineer · Go & Python",
       tagline: "Coffee-flavored backend",
-      lede: "I build the APIs that decide who can reach what, and I make them fast. Four years on Mercado Libre's identity platform, then backend contracts for The Home Depot US and Compass.",
-      availability: "Open to senior backend roles. Remote, full-time or contract.",
+      lede: "I build the APIs that decide who can reach what, and I make them fast. Four years on Mercado Libre's identity platform, then backend contracts for The Home Depot US and Compass. Today I build Go services for fintech projects at redbee.",
+      availability: "Looking for a long-term senior backend role. Remote.",
       location: "Bogotá, Colombia · UTC−5",
       email: "Email me",
       cv: "View CV",
@@ -51,7 +51,24 @@ export const translations = {
     },
     experience: {
       to: "to",
+      present: "Present",
       jobs: [
+        {
+          role: "Senior Backend Developer",
+          mode: "Remote · Contract",
+          bullets: [
+            "I design, build and maintain backend services and REST APIs in Go for fintech projects at clients in the financial industry.",
+            "I build integrations with internal and external systems, including SOAP services.",
+          ],
+        },
+        {
+          role: "Backend Engineer",
+          mode: "Remote · Contract",
+          bullets: [
+            "As a founding engineer, I designed and built the workflows service of a multi-tenant CRM oriented to AI agents, in Go, with Temporal orchestrating long-running workflows.",
+            "I defined how the workflows service integrates with the existing multi-tenant platform and the core CRM.",
+          ],
+        },
         {
           role: "Backend Engineer",
           mode: "Remote · Contract",
@@ -279,8 +296,8 @@ export const translations = {
     hero: {
       eyebrow: "Ingeniero Backend Senior · Go y Python",
       tagline: "Backend con notas de café",
-      lede: "Construyo las APIs que deciden quién puede entrar a qué, y las hago rápidas. Cuatro años en la plataforma de identidad de Mercado Libre y después contratos backend para The Home Depot US y Compass.",
-      availability: "Abierto a roles backend senior. Remoto, tiempo completo o contrato.",
+      lede: "Construyo las APIs que deciden quién puede entrar a qué, y las hago rápidas. Cuatro años en la plataforma de identidad de Mercado Libre y después contratos backend para The Home Depot US y Compass. Hoy construyo servicios en Go para proyectos fintech en redbee.",
+      availability: "Busco un rol backend senior de largo plazo. Remoto.",
       location: "Bogotá, Colombia · UTC−5",
       email: "Escríbeme",
       cv: "Ver CV",
@@ -325,7 +342,24 @@ export const translations = {
     },
     experience: {
       to: "a",
+      present: "la actualidad",
       jobs: [
+        {
+          role: "Desarrollador Backend Senior",
+          mode: "Remoto · Contrato",
+          bullets: [
+            "Diseño, construyo y mantengo servicios backend y APIs REST en Go para proyectos fintech de clientes del sector financiero.",
+            "Construyo integraciones con sistemas internos y externos, incluidos servicios SOAP.",
+          ],
+        },
+        {
+          role: "Ingeniero Backend",
+          mode: "Remoto · Contrato",
+          bullets: [
+            "Como ingeniero fundador, diseñé y construí el servicio de workflows de un CRM multi-tenant orientado a agentes de IA, en Go, con Temporal para orquestar flujos de larga duración.",
+            "Definí cómo se integra el servicio de workflows con la plataforma multi-tenant existente y con el núcleo del CRM.",
+          ],
+        },
         {
           role: "Ingeniero Backend",
           mode: "Remoto · Contrato",

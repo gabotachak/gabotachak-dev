@@ -1,6 +1,6 @@
 # Gabriel Anzola Tachak: Senior Backend Engineer
 
-> Senior backend engineer with 4+ years building APIs and microservices, mostly in Go and Python. Four of those years were on Mercado Libre's identity and access management team. Based in Bogotá, Colombia (GMT-5). Open to senior backend roles: remote, full-time or contract.
+> Senior backend engineer with 5+ years building APIs and microservices, mostly in Go and Python. Four of those years were on Mercado Libre's identity and access management team. Currently a Senior Backend Developer at redbee, on fintech projects. Based in Bogotá, Colombia (GMT-5). Looking for a long-term senior backend role, remote.
 
 ## About
 
@@ -13,16 +13,18 @@
 
 - Languages: Go, Python, SQL
 - Frameworks: Gin / Gorilla Mux, FastAPI / Django / Flask
-- Protocols and architecture: gRPC & REST APIs, Distributed Systems
+- Protocols and architecture: gRPC & REST APIs, SOAP, Distributed Systems
 - Databases: PostgreSQL / MySQL, Redis / MongoDB
 - Cloud and DevOps: GCP (Pub/Sub, Workflows, Storage), Docker & Linux, Kubernetes, GitHub Actions & CI/CD, Terraform, Grafana, Spinnaker
 - Security: OAuth2, JWT & RBAC, Vault
 - AI / LLM: Ollama, LlamaIndex
-- Tools: Selenium, Twilio
+- Tools: Temporal, Selenium, Twilio
 - Also used: TypeScript, Bash, AWS, Claude, Gemini
 
 ## Experience
 
+- **redbee** (Nov 2026 to present), Senior Backend Developer. Go backend services and REST APIs for fintech projects at financial-industry clients, including integrations with SOAP services.
+- **LealUp** (Oct 2026 to Nov 2026), Backend Engineer. Founding engineer on a multi-tenant CRM oriented to AI agents. Designed and built its workflows service in Go, with Temporal for long-running workflows.
 - **Workstate / Compass** (Apr 2026 to Jul 2026), Backend Engineer. Go services and REST APIs for a leading US real estate platform. Rebuilt a core Go microservice and cut P95 latency by 90%.
 - **NEORIS / The Home Depot US** (Dec 2025 to Mar 2026), Backend Developer. Led planning and development of Go gRPC microservices for inventory management on GCP.
 - **Personally AI** (Oct 2025 to Nov 2025), Backend Developer Consultant. RAG chatbot on WhatsApp for a presidential campaign, running a local model on Ollama, with 1 000+ active users.

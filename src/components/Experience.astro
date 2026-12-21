@@ -11,7 +11,10 @@ const t = translations[lang];
 // Role titles, bullets and work mode live in translations; this holds the language-neutral facts.
 // Dates are [year, month]. UTC on both ends so the build timezone cannot shift a month.
 type YM = [number, number];
-const jobMeta: { company: string; client: string | null; start: YM; end: YM; tech: string[] }[] = [
+// end: null means the job is current and renders as "Present".
+const jobMeta: { company: string; client: string | null; start: YM; end: YM | null; tech: string[] }[] = [
+  { company: "redbee", client: null, start: [2026, 11], end: null, tech: ["Go", "REST APIs", "SOAP"] },
+  { company: "LealUp", client: null, start: [2026, 10], end: [2026, 11], tech: ["Go", "Temporal"] },
   { company: "Workstate", client: "Compass", start: [2026, 4], end: [2026, 7], tech: ["Go", "gRPC", "GCP", "Kubernetes", "Grafana"] },
   {
     company: "NEORIS",
@@ -39,7 +42,8 @@ const jobs = jobMeta.map((m, i) => ({ ...m, ...t.experience.jobs[i] }));
         <li>
           <div class="when meta">
             <p>
-              <time datetime={iso(job.start)}>{fmt(job.start)}</time> {t.experience.to} <time datetime={iso(job.end)}>{fmt(job.end)}</time>
+              <time datetime={iso(job.start)}>{fmt(job.start)}</time> {t.experience.to}{" "}
+              {job.end ? <time datetime={iso(job.end)}>{fmt(job.end)}</time> : t.experience.present}
             </p>
             <p>{job.mode}</p>
           </div>

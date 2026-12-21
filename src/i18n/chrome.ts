@@ -30,7 +30,7 @@ export const chrome = {
     jsonLd: {
       jobTitle: "Senior Backend Engineer",
       description:
-        "Senior backend engineer with 4+ years building APIs and microservices in Go and Python, including identity and access management at Mercado Libre. Open to remote roles.",
+        "Senior backend engineer with 5+ years building APIs and microservices in Go and Python, including identity and access management at Mercado Libre. Looking for a long-term remote role.",
     },
     ogAlt: "Gabriel Anzola Tachak, Senior Backend Engineer",
     ogLocale: "en_US",
@@ -62,7 +62,7 @@ export const chrome = {
     jsonLd: {
       jobTitle: "Ingeniero Backend Senior",
       description:
-        "Ingeniero backend senior con más de 4 años construyendo APIs y microservicios en Go y Python, incluida la gestión de identidad y accesos en Mercado Libre. Abierto a roles remotos.",
+        "Ingeniero backend senior con más de 5 años construyendo APIs y microservicios en Go y Python, incluida la gestión de identidad y accesos en Mercado Libre. Busca un rol remoto de largo plazo.",
     },
     ogAlt: "Gabriel Anzola Tachak, Ingeniero Backend Senior",
     ogLocale: "es_CO",
