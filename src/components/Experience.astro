@@ -86,7 +86,8 @@ const count = lang === "es" ? `${jobs.length} cargos · desde ${firstYear}` : `$
   }
   @media (min-width: 768px) {
     .jobs > li {
-      grid-template-columns: 10rem 1fr 8.5rem;
+      /* The last column sizes to its label, so "Remote · Contract" stays on one line. */
+      grid-template-columns: 10rem 1fr auto;
       align-items: baseline;
     }
   }
@@ -119,6 +120,7 @@ const count = lang === "es" ? `${jobs.length} cargos · desde ${firstYear}` : `$
     color: var(--text-2);
   }
   .aside {
+    white-space: nowrap;
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
