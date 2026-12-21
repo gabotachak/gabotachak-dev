@@ -8,45 +8,59 @@ interface Props {
 }
 const { lang } = Astro.props;
 const f = chrome[lang].footer;
+
+// The SIA Bridge signature: "made with <3 by gabotachak · version".
+// The version is the deployed commit (GitHub Actions sets GITHUB_SHA); a local build says "dev".
+const version = process.env.GITHUB_SHA?.slice(0, 7) ?? "dev";
 ---
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p>{f.location}</p>
-    <p>
-      <a href={localeHref(lang, "uses")}>{f.uses}</a>
-    </p>
+<footer class="colophon">
+  <div class="container">
     {/* prettier-ignore */}
     <p>
-      {f.builtWith} ·
+      {f.location} · <a href={localeHref(lang, "uses")}>{f.uses}</a> · {f.builtWith} ·
       <a class="ext" href="https://github.com/gabotachak/gabotachak-dev" target="_blank" rel="noopener noreferrer">{f.source}</a>
+    </p>
+    {/* prettier-ignore */}
+    <p class="credit">
+      {f.madeWith} <span aria-hidden="true">&lt;3</span><span class="sr-only">{f.love}</span> {f.by}
+      <a href="https://github.com/gabotachak" target="_blank" rel="noopener noreferrer">gabotachak</a>
+      · <span class="version">{version}</span>
     </p>
   </div>
 </footer>
 
 <style>
-  .site-footer {
+  /* A colophon, as in SIA Bridge: centered, small, quiet. */
+  .colophon {
     border-top: 1px solid var(--border);
     padding-block: 2rem;
     font-size: var(--fs-meta);
-    color: var(--text-2);
+    line-height: 1.9;
+    color: var(--text-3);
+    text-align: center;
   }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
+  .colophon p {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  .credit {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+  }
+  .version {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
   a {
-    display: inline-block;
-    padding-block: 0.5rem;
-    color: var(--text-2);
+    color: inherit;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
   @media (hover: hover) {
     a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
   }
 </style>

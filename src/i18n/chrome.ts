@@ -26,6 +26,9 @@ export const chrome = {
       uses: "Uses",
       builtWith: "built with Astro",
       source: "source",
+      madeWith: "Made with",
+      love: "love",
+      by: "by",
     },
     jsonLd: {
       jobTitle: "Senior Backend Engineer",
@@ -58,6 +61,9 @@ export const chrome = {
       uses: "Setup",
       builtWith: "construido con Astro",
       source: "código",
+      madeWith: "Creado con",
+      love: "amor",
+      by: "por",
     },
     jsonLd: {
       jobTitle: "Ingeniero Backend Senior",
