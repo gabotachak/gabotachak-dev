@@ -23,7 +23,7 @@ export const translations = {
       save: "Save contact",
     },
     metrics: [
-      { value: "140 000+", label: "employees and external partners served by the IAM platform I built on at Mercado Libre" },
+      { value: "140 000+", label: "employees and partners on the Mercado Libre IAM platform I built on" },
       { value: "100+", label: "internal systems under automated provisioning and access rotation" },
       { value: "−90%", label: "P95 latency after I rebuilt a core Go service for Compass" },
       { value: "~2 s → ~1 ms", sr: "about 2 seconds to about 1 millisecond", label: "course queries on SIA Bridge against the university's own system" },
@@ -50,6 +50,7 @@ export const translations = {
     },
     experience: {
       to: "to",
+      caseLink: "Case study",
     },
     work: {
       title: "Selected work",
@@ -241,7 +242,7 @@ export const translations = {
       save: "Guardar contacto",
     },
     metrics: [
-      { value: "140 000+", label: "empleados y socios externos atendidos por la plataforma IAM en la que trabajé en Mercado Libre" },
+      { value: "140 000+", label: "empleados y socios en la plataforma IAM de Mercado Libre" },
       { value: "100+", label: "sistemas internos con aprovisionamiento y rotación de accesos automatizados" },
       { value: "−90%", label: "de latencia P95 tras reconstruir un servicio central en Go para Compass" },
       {
@@ -272,6 +273,7 @@ export const translations = {
     },
     experience: {
       to: "a",
+      caseLink: "Ver el caso",
     },
     work: {
       title: "Trabajo destacado",

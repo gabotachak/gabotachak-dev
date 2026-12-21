@@ -148,24 +148,19 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   .case h3,
   .other-title {
     font-family: var(--font-display);
-    font-weight: 560;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    letter-spacing: -0.008em;
   }
+  /* One step below the section title, so "Selected work" still reads as the heading. */
   .case h3 {
-    font-size: 1.625rem;
-    line-height: 1.15;
+    font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+    line-height: 1.05;
   }
-  /* The flagship leads: accent rule, warmer surface, bigger title, more room. */
+  /* The flagship leads with a thin jade rule and more room, not a bigger title. */
   .case:first-child {
-    border-top: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--surface) 94%, var(--accent));
+    border-top: 2px solid var(--accent);
     padding: clamp(1.5rem, 4vw, 2.75rem);
     gap: 1.75rem;
-  }
-  .case:first-child h3 {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
   }
   .case header {
     display: grid;
@@ -255,7 +250,8 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   /* Linear scale makes this bar ~0.05% of the track; the 3px minimum keeps it visible (the caption says so). */
   .bar-fast {
     width: max(3px, 0.05%);
-    background: var(--accent);
+    /* Moss, not jade: this is a measurement, and jade means "you can touch this". */
+    background: var(--ok);
     animation: grow 0.08s linear;
   }
   /* Only `from`, so reduced motion and print land on the final state. */
@@ -286,7 +282,7 @@ const other: Record<string, { url: string | null; tech: string[] }> = {
   }
 
   .other-title {
-    font-size: 1.75rem;
+    font-size: 2rem;
     margin-top: clamp(3.5rem, 7vw, 5rem);
     margin-bottom: 0.75rem;
   }

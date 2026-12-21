@@ -24,29 +24,30 @@ const email = "hi@gabotachak.dev";
       </button>
     </div>
     <p class="meta copy-status" role="status" aria-live="polite" data-copy-status></p>
+    <!-- One button (the email); everything else is a plain link, as in the hero. -->
     <ul class="more">
       <li>
-        <a class="btn btn-secondary ext" href={lang === "es" ? "/es/cv.pdf" : "/cv.pdf"} target="_blank" rel="noopener noreferrer">
+        <a class="link" href={lang === "es" ? "/es/cv.pdf" : "/cv.pdf"} target="_blank" rel="noopener noreferrer">
           {t.hero.cv}
         </a>
       </li>
       <li>
-        <a class="btn btn-secondary ext" href="https://linkedin.com/in/gabotachak" target="_blank" rel="noopener noreferrer">
+        <a class="link" href="https://linkedin.com/in/gabotachak" target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
       </li>
       <li>
-        <a class="btn btn-secondary ext" href="https://github.com/gabotachak" target="_blank" rel="noopener noreferrer">
+        <a class="link" href="https://github.com/gabotachak" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
       </li>
       <li>
-        <a class="btn btn-secondary ext" href="https://wa.me/573005653204" target="_blank" rel="noopener noreferrer">
+        <a class="link" href="https://wa.me/573005653204" target="_blank" rel="noopener noreferrer">
           {c.whatsapp}
         </a>
       </li>
       <li>
-        <a class="btn btn-secondary" href="/gabriel-anzola.vcf" download>
+        <a class="link" href="/gabriel-anzola.vcf" download>
           {c.save}
         </a>
       </li>
@@ -82,9 +83,9 @@ const email = "hi@gabotachak.dev";
     print-color-adjust: exact;
   }
   .big {
-    font-size: clamp(3.25rem, 13vw, 7.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+    font-size: clamp(3.75rem, 14vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
     margin-bottom: clamp(1.25rem, 3vw, 2rem);
   }
   .band .btn-secondary:hover {
@@ -100,7 +101,6 @@ const email = "hi@gabotachak.dev";
     min-height: 3.25rem;
     padding-inline: 1.5rem;
     font-size: var(--fs-lede);
-    font-family: var(--font-mono);
     font-weight: 500;
   }
   .main-action button[hidden] {
@@ -115,11 +115,11 @@ const email = "hi@gabotachak.dev";
   }
   .more {
     list-style: none;
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.75rem 1.5rem;
   }
   @media (max-width: 479px) {
     .email {

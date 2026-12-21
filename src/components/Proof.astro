@@ -29,7 +29,7 @@ const t = translations[lang];
   .proof {
     padding-bottom: clamp(4rem, 8vw, 6rem);
   }
-  /* Fraunces has no arrow glyph, so it is drawn instead of falling back to a system font. */
+  /* The arrow is drawn so it matches the stroke of the mono digits on every platform. */
   .figure span[aria-hidden] {
     white-space: nowrap;
   }
@@ -87,12 +87,13 @@ const t = translations[lang];
   }
   dd {
     margin: 0;
-    font-family: var(--font-display);
-    font-weight: 560;
-    font-variant-numeric: lining-nums tabular-nums;
-    font-size: clamp(1.75rem, 7vw, 2.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--accent);
+    /* Figures are measurements: mono and tabular, as in SIA Bridge. */
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.5rem, 5.5vw, 2.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
   }
 </style>

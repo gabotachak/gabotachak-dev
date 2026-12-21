@@ -19,7 +19,7 @@ const experience = jobs
   .map((j) => {
     const employer = j.client ? `${j.company} / ${j.client}` : j.company;
     const end = j.end ? fmtMonth("en", j.end) : present.en.toLowerCase();
-    return `- **${employer}** (${fmtMonth("en", j.start)} to ${end}), ${j.role.en}. ${j.blurb}`;
+    return `- **${employer}** (${fmtMonth("en", j.start)} to ${end}), ${j.role.en}. ${j.line.en}`;
   })
   .join("\n");
 

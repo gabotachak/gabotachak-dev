@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* The SIA Bridge type system: serif for titles and nothing else, sans for everything read,
+     mono only for measurements (dates, figures, codes). */
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -12,47 +14,56 @@
   box-sizing: border-box;
 }
 
-/* ── Tokens ── Dark is the default (and the no-JS fallback); html.light is set by the theme script. */
+/* ── Tokens ── Dark is the default (and the no-JS fallback); html.light is set by the theme script.
+   Palette shared with SIA Bridge: warm paper, warm black, and jade for what you can touch. */
 :root {
   color-scheme: dark;
 
-  --bg: #15110e;
-  --surface: #1e1814;
-  --border: #352b24;
-  --text: #f3ebe1;
-  --text-2: #c4b7a8;
-  --text-3: #a39485;
-  --accent: #e3a857;
-  --ok: #9ccb8a;
+  --bg: #14110d;
+  --surface: #1d1913;
+  --border: #2c251d;
+  --border-strong: #43392e;
+  --text: #f0e7d8;
+  --text-2: #b6a792;
+  --text-3: #9a8b77;
+  --accent: #5ed7b4;
+  --accent-soft: #15302a;
+  --accent-ink: #0a1a15;
+  --ok: #7fc06a;
 
-  --accent-strong: color-mix(in srgb, var(--accent) 78%, var(--text));
+  --accent-strong: color-mix(in srgb, var(--accent) 70%, var(--text));
   --nav-bg: color-mix(in srgb, var(--bg) 86%, transparent);
-  --band: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  --band: color-mix(in srgb, var(--accent) 8%, var(--bg));
 
   --fs-label: 0.75rem;
   --fs-meta: 0.875rem;
   --fs-body: 1rem;
   --fs-lede: 1.25rem;
-  --fs-h2: clamp(2rem, 5vw, 2.75rem);
-  --fs-h1: clamp(2.5rem, 7vw, 3.5rem);
-  --fs-hero: clamp(2.75rem, 7vw, 4.5rem);
+  /* Instrument Serif is thin and single-weight, so it asks for more size than a bold serif. */
+  --fs-h2: clamp(2.4rem, 5.5vw, 3.4rem);
+  --fs-h1: clamp(2.8rem, 7vw, 4rem);
+  --fs-hero: clamp(3.2rem, 8vw, 5.4rem);
+  --track-micro: 0.14em;
 
   --header-h: 4rem;
-  --radius: 6px;
+  --radius: 10px;
   --measure: 65ch;
 }
 
 html.light {
   color-scheme: light;
 
-  --bg: #f8f3ea;
+  --bg: #f6f2ea;
   --surface: #fffdf8;
-  --border: #e3d8c8;
-  --text: #241a13;
-  --text-2: #5b4c40;
-  --text-3: #75655a;
-  --accent: #a4481f;
-  --ok: #2f6b3f;
+  --border: #e2dacc;
+  --border-strong: #c7bba8;
+  --text: #1e1813;
+  --text-2: #5f5346;
+  --text-3: #74675a;
+  --accent: #1a6b5a;
+  --accent-soft: #dfeee7;
+  --accent-ink: #fffdf8;
+  --ok: #3f7a34;
 }
 
 @media (prefers-contrast: more) {
@@ -104,14 +115,20 @@ body {
   line-height: 1.15;
   text-wrap: balance;
 }
+/* Titles change family, not weight: Instrument Serif only has 400, and a faked bold ruins it. */
 :where(h1, h2) {
   font-family: var(--font-display);
-  font-weight: 560;
+  font-weight: 400;
 }
 :where(h1) {
   font-size: var(--fs-h1);
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  letter-spacing: -0.012em;
+  line-height: 1.02;
+}
+/* The italic word inside a title is the page's voice, the one place jade is not a control. */
+:where(h1, h2) em {
+  font-style: italic;
+  color: var(--accent);
 }
 :where(h3) {
   font-size: var(--fs-lede);
@@ -124,8 +141,8 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, transparent);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :where(a, button, summary, [tabindex]):focus-visible {
@@ -159,17 +176,20 @@ body {
 
 .section-title {
   font-size: var(--fs-h2);
-  font-weight: 560;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.008em;
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+/* Small caps label, as in SIA Bridge ("PLAN 2A74"). Tracked open so it doesn't read as a smudge. */
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-label);
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.01em;
+  letter-spacing: var(--track-micro);
+  text-transform: uppercase;
   color: var(--text-3);
 }
 
@@ -183,17 +203,17 @@ body {
   color: var(--text-2);
 }
 
-/* Key figures: mono, accent, tabular. */
+/* Key figures are measurements: mono, tabular, in ink. Jade stays reserved for what you can touch. */
 .num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--text);
 }
 
 /* Bordered card: reserved for case studies. */
 .card {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   padding: clamp(1.25rem, 3vw, 2rem);
 }
@@ -206,7 +226,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   line-height: 1.6;
   color: var(--text-2);
 }
@@ -253,7 +273,7 @@ body {
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   font: inherit;
   font-weight: 500;
   line-height: 1.2;
@@ -270,20 +290,20 @@ body {
 
 .btn-primary {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--accent-ink);
 }
 .btn-secondary {
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
-  border-color: var(--text-3);
+  border-color: var(--border-strong);
 }
 @media (hover: hover) {
   .btn-primary:hover {
     background: var(--accent-strong);
   }
   .btn-secondary:hover {
-    background: var(--surface);
-    border-color: var(--text);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 }
 
@@ -348,7 +368,7 @@ body {
     --text: #000000;
     --text-2: #222222;
     --text-3: #444444;
-    --accent: #7a3410;
+    --accent: #12513f;
     --ok: #1f5a2e;
     --band: #ffffff;
   }

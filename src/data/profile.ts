@@ -30,8 +30,8 @@ export const summary: L10n = {
 export interface Job {
   /** Stable id; case studies in translations.ts point at it. */
   id: string;
-  /** One line in English for llms.txt. */
-  blurb: string;
+  /** One-line summary: the Experience table on the site and llms.txt. */
+  line: L10n;
   company: string;
   client: string | null;
   start: YM;
@@ -49,7 +49,10 @@ export interface Job {
 export const jobs: Job[] = [
   {
     id: "redbee",
-    blurb: "Go backend services and REST APIs for fintech projects at financial-industry clients, including integrations with SOAP services.",
+    line: {
+      en: "Go backend services and REST APIs for fintech projects at financial-industry clients, including integrations with SOAP services.",
+      es: "Servicios backend y APIs REST en Go para proyectos fintech de clientes del sector financiero, con integraciones a servicios SOAP.",
+    },
     company: "redbee",
     client: null,
     start: [2026, 11],
@@ -70,8 +73,10 @@ export const jobs: Job[] = [
   },
   {
     id: "lealup",
-    blurb:
-      "Founding engineer on a multi-tenant CRM oriented to AI agents. Designed and built its workflows service in Go, with Temporal for long-running workflows.",
+    line: {
+      en: "Founding engineer on a multi-tenant CRM oriented to AI agents. Designed and built its workflows service in Go, with Temporal for long-running workflows.",
+      es: "Ingeniero fundador de un CRM multi-tenant orientado a agentes de IA. Diseñé y construí su servicio de workflows en Go, con Temporal para los flujos de larga duración.",
+    },
     company: "LealUp",
     client: null,
     start: [2026, 10],
@@ -92,7 +97,10 @@ export const jobs: Job[] = [
   },
   {
     id: "compass",
-    blurb: "Go services and REST APIs for a leading US real estate platform. Rebuilt a core Go microservice and cut P95 latency by 90%.",
+    line: {
+      en: "Go services and REST APIs for a leading US real estate platform. Rebuilt a core Go microservice and cut P95 latency by 90%.",
+      es: "Servicios y APIs REST en Go para una plataforma inmobiliaria líder en EE. UU. Reconstruí un microservicio central y bajé el P95 un 90%.",
+    },
     company: "Workstate",
     client: "Compass",
     start: [2026, 4],
@@ -113,7 +121,10 @@ export const jobs: Job[] = [
   },
   {
     id: "homedepot",
-    blurb: "Led planning and development of Go gRPC microservices for inventory management on GCP.",
+    line: {
+      en: "Led planning and development of Go gRPC microservices for inventory management on GCP.",
+      es: "Planeación y desarrollo de microservicios gRPC en Go para la gestión de inventario sobre GCP.",
+    },
     company: "NEORIS",
     client: "The Home Depot US",
     start: [2025, 12],
@@ -138,7 +149,10 @@ export const jobs: Job[] = [
   },
   {
     id: "rag",
-    blurb: "RAG chatbot on WhatsApp for a presidential campaign, running a local model on Ollama, with 1 000+ active users.",
+    line: {
+      en: "RAG chatbot on WhatsApp for a presidential campaign, running a local model on Ollama, with 1 000+ active users.",
+      es: "Chatbot RAG en WhatsApp para una campaña presidencial, con un modelo local en Ollama y 1 000+ usuarios activos.",
+    },
     company: "Personally AI",
     client: null,
     start: [2025, 10],
@@ -161,7 +175,10 @@ export const jobs: Job[] = [
   },
   {
     id: "meli",
-    blurb: "Go and Python microservices for the identity and access platform: 1 000 000+ daily requests, 40 000+ employees and 100 000+ external partners.",
+    line: {
+      en: "Go and Python microservices for the identity and access platform: 1 000 000+ daily requests, 40 000+ employees and 100 000+ external partners.",
+      es: "Microservicios en Go y Python para la plataforma de identidad y accesos: 1 000 000+ solicitudes al día, 40 000+ empleados y 100 000+ socios externos.",
+    },
     company: "Mercado Libre",
     client: null,
     start: [2021, 6],

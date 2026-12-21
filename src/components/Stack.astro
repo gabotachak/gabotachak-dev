@@ -12,6 +12,8 @@ const t = translations[lang];
 type Cat = keyof typeof t.stackTable.categories;
 const cats = [...new Set(skills.map((s) => s.cat))] as Cat[];
 const groups = cats.map((cat) => ({ cat, skills: skills.filter((s) => s.cat === cat).map((s) => s.name) }));
+// The two main languages get a filled ink chip; everything else is outlined.
+const main = new Set(["Go", "Python"]);
 ---
 
 <section class="section band-surface" id="stack" aria-labelledby="stack-title">
@@ -25,9 +27,9 @@ const groups = cats.map((cat) => ({ cat, skills: skills.filter((s) => s.cat === 
         <div>
           <dt class="eyebrow">{t.stackTable.categories[g.cat]}</dt>
           <dd>
-            <ul class="tech-line">
+            <ul class="chips">
               {g.skills.map((s) => (
-                <li>{s}</li>
+                <li class:list={{ main: main.has(s) }}>{s}</li>
               ))}
             </ul>
           </dd>
@@ -46,30 +48,55 @@ const groups = cats.map((cat) => ({ cat, skills: skills.filter((s) => s.cat === 
     color: var(--text-2);
     margin: 0 0 1.5rem;
   }
+  /* One row per category, label left and chips right, like the rows of the SIA Bridge catalog. */
   .groups {
     margin: 0;
-    display: grid;
-    gap: 0 3rem;
-  }
-  @media (min-width: 768px) {
-    .groups {
-      grid-template-columns: 1fr 1fr;
-    }
+    border-top: 1px solid var(--border-strong);
   }
   .groups > div {
-    padding-block: 1rem;
-    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 768px) {
+    .groups > div {
+      grid-template-columns: 13rem 1fr;
+      align-items: baseline;
+    }
   }
   dt {
-    margin-bottom: 0.375rem;
+    margin: 0;
   }
   dd {
     margin: 0;
   }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips > li {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: var(--fs-meta);
+    line-height: 1.4;
+    color: var(--text);
+  }
+  /* Ink, not jade: jade is kept for what you can touch. */
+  .chips > li.main {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+  }
   .also {
     max-width: none;
     margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
   }
 </style>
