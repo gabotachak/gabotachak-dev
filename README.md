@@ -4,7 +4,7 @@ Personal portfolio of Gabriel Anzola Tachak, Senior Backend Engineer. Static sit
 
 ## Stack
 
-- [Astro](https://astro.build) 6, static output, with `@astrojs/sitemap`
+- [Astro](https://astro.build) 7, static output, with `@astrojs/sitemap`
 - [Tailwind CSS](https://tailwindcss.com) v4 plus shared tokens and primitives in `src/styles/global.css`
 - Fonts self-hosted through Fontsource: Fraunces for headings, the tagline and key figures, IBM Plex Sans for text, JetBrains Mono for tech lists and small labels
 - No UI framework. JavaScript only enhances (theme toggle, mobile menu, active nav link, copy email, Last.fm); the content works without it and prints cleanly.
@@ -38,7 +38,7 @@ npm run preview   # serve ./dist
 
 ## Checks and hooks
 
-Node >=22.23.4 (Astro 7). `npm run format:check`, `npm run lint` (oxlint) and `npm run typecheck` (`astro check`) are the same checks CI runs.
+Node >=22.23.4 (Astro 7). `npm run format:check`, `npm run lint` (oxlint) and `npm run typecheck` (`tsc` 7 with the Astro content mapper) are the same checks CI runs.
 
 Install the local hooks once, with [pre-commit](https://pre-commit.com):
 
@@ -49,7 +49,7 @@ pre-commit install --hook-type pre-commit --hook-type pre-push
 | When          | What runs                                                                                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | commit        | whitespace, merge-conflict, large-file, YAML/JSON and private-key checks; gitleaks; actionlint; prettier (rewrites staged files) and oxlint                 |
-| push          | `astro check` and `npm audit --audit-level=high`                                                                                                            |
+| push          | `npm run typecheck` and `npm audit --audit-level=high`                                                                                                      |
 | CI (`ci.yml`) | the checks above plus the build on every PR and push to `master`; pre-commit on all files and a gitleaks scan of the full history; dependency review on PRs |
 
 Commit messages and PR titles follow Conventional Commits (`commitlint` and `pr-title-lint` workflows).
