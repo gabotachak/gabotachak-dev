@@ -272,7 +272,7 @@ export const skills: { cat: SkillCategory; name: string; rating: number | null }
   { cat: "tools", name: "Twilio", rating: 3 },
 ];
 
-export const alsoUsed = ["TypeScript", "Bash", "AWS", "Claude", "Gemini"];
+export const alsoUsed = ["TypeScript", "Bash", "AWS", "Kibana", "Datadog"];
 
 // ── Helpers shared by the site, llms.txt and the CV ──
 

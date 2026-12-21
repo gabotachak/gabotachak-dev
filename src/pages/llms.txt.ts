@@ -46,10 +46,7 @@ ${experience}
 ## Projects
 
 - tax-time (private repository, no link): Colombian AI tax advisor that runs 100% locally on Ollama
-- [SIA Bridge](https://github.com/gabotachak/sia-unal-bridge): JSON API and web app for Universidad Nacional de Colombia's course system, which has no API of its own. Go, Postgres cache, React. Queries that take about 2 s on the official system come back in about 1 ms
-- [pokemon-agent](https://github.com/gabotachak/pokemon-agent): Q-Learning agent that learns to win Pokémon Showdown battles, with K-Means and XGBoost over 484 130 real human battles
-- [logi-hyprland](https://github.com/gabotachak/logi-hyprland): Gesture daemon for the Logitech M720 on Hyprland, pure evdev
-- [picas-fijas](https://github.com/gabotachak/picas-fijas): Bulls and Cows agent that uses Knuth-style minimax over the 5 040 possible codes
+- [SIA Bridge](https://github.com/gabotachak/sia-unal-bridge): Go API over Universidad Nacional de Colombia's student system, which has no API of its own. It replays the system's own protocol and caches the results in PostgreSQL
 
 ## Education
 
