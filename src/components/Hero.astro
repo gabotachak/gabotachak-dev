@@ -41,10 +41,6 @@ const [place, offset] = h.location.split(" · ");
         · {offset}
       </p>
       <p class="lede">{h.lede}</p>
-      <p class="meta availability">
-        <span class="status-dot" aria-hidden="true"></span>
-        {h.availability}
-      </p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:hi@gabotachak.dev">
           {h.email}
@@ -135,13 +131,6 @@ const [place, offset] = h.location.split(" · ");
   }
   .lede {
     margin-top: 1.5rem;
-  }
-  .availability {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    max-width: none;
   }
   .actions {
     display: flex;

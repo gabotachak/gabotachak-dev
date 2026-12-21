@@ -198,16 +198,6 @@ body {
   padding: clamp(1.25rem, 3vw, 2rem);
 }
 
-/* Availability dot. Static, never animated. */
-.status-dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--ok);
-}
-
 /* Tech list: <ul class="tech-line"><li>Go</li>…</ul>, joined by " · ". */
 .tech-line {
   display: flex;
